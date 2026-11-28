@@ -29,6 +29,7 @@ set(Source_Files
         dump/mouse.cpp
         dump/parts.cpp
         dump/players.cpp
+        dump/texture.cpp
         dump/scripts.cpp
         dump/pointerDump.cpp
         dump/ui.cpp

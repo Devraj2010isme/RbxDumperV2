@@ -116,7 +116,8 @@ void Dump::UI() {
 		"SafeAreaCompatibility",
 		"ScreenGui",
 		{ enabledUi, disabledUi, testScreenGui1, testScreenGui2, testScreenGui3 },
-		{ 1, 1, 0, 0, 0 }
+		{ 1, 1, 0, 0, 0 },
+		0x350
 	));
 	
 	Helper::DoBasicScan(BasicScanConfig<int>(
@@ -687,7 +688,7 @@ void Dump::UI() {
 		"TextLabel",
 		{ testTextLabel1, testTextLabel2, testTextLabel3, testTextLabel4, testTextLabel5 },
 		{ false, true, true, false, false },
-		0x400
+		0xA00
 	));
 	
 	Helper::DoBasicScan(BasicScanConfig<float>(
@@ -916,7 +917,7 @@ void Dump::UI() {
 		"TextButton",
 		{ testTextButton1, testTextButton2, testTextButton3, testTextButton4, testTextButton5 },
 		{ true, false, true, true, true },
-		0x900
+		0xB00
 	));
 	
 	Helper::DoBasicScan(BasicScanConfig<int>(
@@ -931,7 +932,7 @@ void Dump::UI() {
 		"TextButton",
 		{ testTextButton1, testTextButton2, testTextButton3, testTextButton4, testTextButton5 },
 		{ false, true, true, false, false },
-		0x900
+		0xB00
 	));
 	
 	Helper::DoBasicScan(BasicScanConfig<float>(
@@ -1912,7 +1913,769 @@ void Dump::UI() {
 
 	uintptr_t currentText = Globals::offsets.get("CurrentTextBox").value;
 	Globals::offsets.add("CapsLock", "WindowInputState", currentText - 0x8, "bool");
+	
+	uintptr_t testUiBlur1 = Roblox::FindFirstChild(starterGui, "UIBlur");
+	uintptr_t testUiBlur2 = Roblox::FindFirstChild(starterGui, "UIBlur2");
+	uintptr_t testUiBlur3 = Roblox::FindFirstChild(starterGui, "UIBlur3");
+	uintptr_t testUiBlur4 = Roblox::FindFirstChild(starterGui, "UIBlur4");
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"Color",
+		"UIBlur",
+		{ testUiBlur1 },
+		{ Color3(98, 37, 204) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"UIBlur",
+		{ testUiBlur1, testUiBlur2, testUiBlur3, testUiBlur4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"Strength",
+		"UIBlur",
+		{ testUiBlur1, testUiBlur2, testUiBlur3, testUiBlur4 },
+		{ 2, 2, 1, 0 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Transparency",
+		"UIBlur",
+		{ testUiBlur1 },
+		{ 0.758f }
+	));
+	
+	uintptr_t testUIAspectRatioConstraint1 = Roblox::FindFirstChild(starterGui, "UIAspectRatioConstraint");
+	uintptr_t testUIAspectRatioConstraint2 = Roblox::FindFirstChild(starterGui, "UIAspectRatioConstraint2");
+	uintptr_t testUIAspectRatioConstraint3 = Roblox::FindFirstChild(starterGui, "UIAspectRatioConstraint3");
+	uintptr_t testUIAspectRatioConstraint4 = Roblox::FindFirstChild(starterGui, "UIAspectRatioConstraint4");
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"AspectRatio",
+		"UIAspectRatioConstraint",
+		{ testUIAspectRatioConstraint1 },
+		{ 6.48f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"AspectType",
+		"UIAspectRatioConstraint",
+		{ testUIAspectRatioConstraint1, testUIAspectRatioConstraint2, testUIAspectRatioConstraint3, testUIAspectRatioConstraint4 },
+		{ 1, 0, 1, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"DominantAxis",
+		"UIAspectRatioConstraint",
+		{ testUIAspectRatioConstraint1, testUIAspectRatioConstraint2, testUIAspectRatioConstraint3, testUIAspectRatioConstraint4 },
+		{ 1, 1, 1, 0 }
+	));
+	
+	uintptr_t testUISizeConstraint = Roblox::FindFirstChild(starterGui, "UISizeConstraint");
+	
+	Helper::DoBasicScan(BasicScanConfig<Vector2>(
+		"MinSize",
+		"UISizeConstraint",
+		{ testUISizeConstraint },
+		{ Vector2(4.8f, 8.11f) }
+	));
 
+	Helper::DoBasicScan(BasicScanConfig<Vector2>(
+		"MaxSize",
+		"UISizeConstraint",
+		{ testUISizeConstraint },
+		{ Vector2(132.f, 84.9f) }
+	));
+	
+	uintptr_t testUITextSizeConstraint1 = Roblox::FindFirstChild(starterGui, "UITextSizeConstraint");
+	uintptr_t testUITextSizeConstraint2 = Roblox::FindFirstChild(starterGui, "UITextSizeConstraint2");
+
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"MinTextSize",
+		"UITextSizeConstraint",
+		{ testUITextSizeConstraint1, testUITextSizeConstraint2 },
+		{ 4, 49 }
+	));
+
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"MaxTextSize",
+		"UITextSizeConstraint",
+		{ testUITextSizeConstraint1, testUITextSizeConstraint2 },
+		{ 22, 87 }
+	));
+	
+	uintptr_t testUICorner = Roblox::FindFirstChild(starterGui, "UICorner");
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"BottomLeftRadius",
+		"UICorner",
+		{ testUICorner },
+		{ UDim(9.234f, 22) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"BottomRightRadius",
+		"UICorner",
+		{ testUICorner },
+		{ UDim(10.234f, 23) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"TopLeftRadius",
+		"UICorner",
+		{ testUICorner },
+		{ UDim(11.234f, 24) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"TopRightRadius",
+		"UICorner",
+		{ testUICorner },
+		{ UDim(12.234f, 25) }
+	));
+	
+	uintptr_t testUIDragDetector1 = Roblox::FindFirstChild(starterGui, "UIDragDetector");
+	uintptr_t testUIDragDetector2 = Roblox::FindFirstChild(starterGui, "UIDragDetector2");
+	uintptr_t testUIDragDetector3 = Roblox::FindFirstChild(starterGui, "UIDragDetector3");
+	uintptr_t testUIDragDetector4 = Roblox::FindFirstChild(starterGui, "UIDragDetector4");
+	
+	Helper::DoBasicScan(BasicScanConfig<string>(
+		"ActivatedCursorIcon",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ "rbxassetid://73879578225090" }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"BoundingBehavior",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ 2, 2, 0, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<uintptr_t>(
+		"BoundingUI",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ testScreenGui2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<string>(
+		"CursorIcon",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ "rbxassetid://73879578225091" }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Vector2>(
+		"DragAxis",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ Vector2(0.838f, 0.545825f) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"DragRelativity",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ 0, 1, 1, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"DragRotation",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ 149.3f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"DragSpace",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ 0, 1, 1, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"DragStyle",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ 1, 2, 2, 3 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"DragUDim2",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ UDim2{ {0.982f, 8}, {0.43f, 2} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"MinDragAngle",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ 38.49f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"MaxDragAngle",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ 174.83f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"MinDragTranslation",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ UDim2{ {0.348f, 7}, {0.231f, 1} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"MaxDragTranslation",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ UDim2{ {0.993f, 24},{0.85f, 9} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<uintptr_t>(
+		"ReferenceUIInstance",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ testFrame2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"ResponseStyle",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ 1, 3, 2, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Selectable",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ true, true, false, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"SelectionModeDragSpeed",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ UDim2{ {10.74f, 758}, {4.87f, 489} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"SelectionModeRotateSpeed",
+		"UIDragDetector",
+		{ testUIDragDetector1 },
+		{ 158.46f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"UIDragSpeedAxisMapping",
+		"UIDragDetector",
+		{ testUIDragDetector1, testUIDragDetector2, testUIDragDetector3, testUIDragDetector4 },
+		{ 2, 2, 2, 1 }
+	));
+	
+	uintptr_t testUIFlexItem1 = Roblox::FindFirstChild(starterGui, "UIFlexItem");
+	uintptr_t testUIFlexItem2 = Roblox::FindFirstChild(starterGui, "UIFlexItem2");
+	uintptr_t testUIFlexItem3 = Roblox::FindFirstChild(starterGui, "UIFlexItem3");
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"FlexMode",
+		"UIFlexItem",
+		{ testUIFlexItem1, testUIFlexItem2, testUIFlexItem3 },
+		{ 4, 2, 3 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"GrowRatio",
+		"UIFlexItem",
+		{ testUIFlexItem1 },
+		{ 83.71f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"ItemLineAlignment",
+		"UIFlexItem",
+		{ testUIFlexItem1, testUIFlexItem2, testUIFlexItem3 },
+		{ 3, 1, 4 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"ShrinkRatio",
+		"UIFlexItem",
+		{ testUIFlexItem1 },
+		{ 63.97f }
+	));
+	
+	uintptr_t testUIGradient1 = Roblox::FindFirstChild(starterGui, "UIGradient");
+	uintptr_t testUIGradient2 = Roblox::FindFirstChild(starterGui, "UIGradient2");
+	uintptr_t testUIGradient3 = Roblox::FindFirstChild(starterGui, "UIGradient3");
+	uintptr_t testUIGradient4 = Roblox::FindFirstChild(starterGui, "UIGradient4");
+	
+	uintptr_t colorKeypointsCountOffset = Helper::DoBasicScan(BasicScanConfig<uint32_t>(
+		"Color",
+		"UIGradient",
+		{ testUIGradient1, testUIGradient2, testUIGradient3, testUIGradient4 },
+		{ 3, 6, 4, 2}
+	)).value;
+	
+	Globals::offsets.add("Color", "UIGradient", colorKeypointsCountOffset - 8, "unsigned __int64");
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"UIGradient",
+		{ testUIGradient1, testUIGradient2, testUIGradient3, testUIGradient4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Vector2>(
+		"Offset",
+		"UIGradient",
+		{ testUIGradient1 },
+		{ Vector2(8.92f, 5.34f) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Rotation",
+		"UIGradient",
+		{ testUIGradient1 },
+		{ 64.94f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Scale",
+		"UIGradient",
+		{ testUIGradient1 },
+		{ 3.57f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"TileMode",
+		"UIGradient",
+		{ testUIGradient1, testUIGradient2, testUIGradient3, testUIGradient4 },
+		{ 0, 2, 1, 1 }
+	));
+	
+	uintptr_t transparencyKeypointsCountOffset = Helper::DoBasicScan(BasicScanConfig<uint32_t>(
+		"Transparency",
+		"UIGradient",
+		{ testUIGradient1, testUIGradient2, testUIGradient3, testUIGradient4 },
+		{ 2, 4, 5, 2 }
+	)).value;
+	
+	Globals::offsets.add("Transparency", "UIGradient", transparencyKeypointsCountOffset - 8, "unsigned __int64");
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"Type",
+		"UIGradient",
+		{ testUIGradient1, testUIGradient2, testUIGradient3, testUIGradient4 },
+		{ 2, 3, 0, 1 }
+	));
+	
+	uintptr_t testUIGridLayout1 = Roblox::FindFirstChild(starterGui, "UIGridLayout");
+	uintptr_t testUIGridLayout2 = Roblox::FindFirstChild(starterGui, "UIGridLayout2");
+	uintptr_t testUIGridLayout3 = Roblox::FindFirstChild(starterGui, "UIGridLayout3");
+	uintptr_t testUIListLayout1 = Roblox::FindFirstChild(starterGui, "UIListLayout");
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"FillDirection",
+		"UIGridStyleLayout",
+		{ testUIGridLayout1, testUIGridLayout2, testUIGridLayout3, testUIListLayout1 },
+		{ 1, 0, 1, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"HorizontalAlignment",
+		"UIGridStyleLayout",
+		{ testUIGridLayout1, testUIGridLayout2, testUIGridLayout3, testUIListLayout1 },
+		{ 2, 2, 0, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"SortOrder",
+		"UIGridStyleLayout",
+		{ testUIGridLayout1, testUIGridLayout2, testUIGridLayout3, testUIListLayout1 },
+		{ 2, 0, 2, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"VerticalAlignment",
+		"UIGridStyleLayout",
+		{ testUIGridLayout1, testUIGridLayout2, testUIGridLayout3, testUIListLayout1 },
+		{ 2, 0, 1, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"CellPadding",
+		"UIGridLayout",
+		{ testUIGridLayout1 },
+		{ UDim2{ {2.45f, 10}, {4.39f, 2} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"CellSize",
+		"UIGridLayout",
+		{ testUIGridLayout1 },
+		{ UDim2{ {0.487f, 63},{14.8f, 110} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"FillDirectionMaxCells",
+		"UIGridLayout",
+		{ testUIGridLayout1, testUIGridLayout2 },
+		{ 482, 2  }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"StartCorner",
+		"UIGridLayout",
+		{ testUIGridLayout1, testUIGridLayout2, testUIGridLayout3 },
+		{ 3, 2, 1 }
+	));
+	
+	uintptr_t testUIListLayout2 = Roblox::FindFirstChild(starterGui, "UIListLayout2");
+	uintptr_t testUIListLayout3 = Roblox::FindFirstChild(starterGui, "UIListLayout3");
+	uintptr_t testUIListLayout4 = Roblox::FindFirstChild(starterGui, "UIListLayout4");
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"HorizontalFlex",
+		"UIListLayout",
+		{ testUIListLayout1, testUIListLayout2, testUIListLayout3, testUIListLayout4 },
+		{ 4, 4, 3, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"ItemLineAlignment",
+		"UIListLayout",
+		{ testUIListLayout1, testUIListLayout2, testUIListLayout3, testUIListLayout4 },
+		{ 3, 3, 4, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"Padding",
+		"UIListLayout",
+		{ testUIListLayout1 },
+		{ UDim(3.87f, 27) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"VerticalFlex",
+		"UIListLayout",
+		{ testUIListLayout1, testUIListLayout2, testUIListLayout3, testUIListLayout4 },
+		{ 3, 3, 2, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Wraps",
+		"UIListLayout",
+		{ testUIListLayout1, testUIListLayout2, testUIListLayout3, testUIListLayout4 },
+		{ true, false, true, true }
+	));
+	
+	uintptr_t testUIPageLayout1 = Roblox::FindFirstChild(starterGui, "UIPageLayout");
+	uintptr_t testUIPageLayout2 = Roblox::FindFirstChild(starterGui, "UIPageLayout2");
+	uintptr_t testUIPageLayout3 = Roblox::FindFirstChild(starterGui, "UIPageLayout3");
+	uintptr_t testUIPageLayout4 = Roblox::FindFirstChild(starterGui, "UIPageLayout4");
+	uintptr_t testUIPageLayout5 = Roblox::FindFirstChild(starterGui, "UIPageLayout5");
+
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Animated",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4, testUIPageLayout5 },
+		{ false, true, true, true, false }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Circular",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4, testUIPageLayout5 },
+		{ true, true, true, false, false }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"EasingDirection",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4 },
+		{ 2, 2, 0, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"EasingStyle",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4 },
+		{ 8, 6, 5, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"GamepadInputEnabled",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4, testUIPageLayout5 },
+		{ true, true, false, false, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"Padding",
+		"UIPageLayout",
+		{ testUIPageLayout1 },
+		{ UDim(9.762f, 19) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"ScrollWheelInputEnabled",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4, testUIPageLayout5 },
+		{ true, false, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"TouchInputEnabled",
+		"UIPageLayout",
+		{ testUIPageLayout1, testUIPageLayout2, testUIPageLayout3, testUIPageLayout4, testUIPageLayout5 },
+		{ false, false, true, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"TweenTime",
+		"UIPageLayout",
+		{ testUIPageLayout1 },
+		{ 3.164f }
+	));
+	
+	uintptr_t testUITableLayout1 = Roblox::FindFirstChild(starterGui, "UITableLayout");
+	uintptr_t testUITableLayout2 = Roblox::FindFirstChild(starterGui, "UITableLayout2");
+	uintptr_t testUITableLayout3 = Roblox::FindFirstChild(starterGui, "UITableLayout3");
+	uintptr_t testUITableLayout4 = Roblox::FindFirstChild(starterGui, "UITableLayout4");
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"FillEmptySpaceColumns",
+		"UITableLayout",
+		{ testUITableLayout1, testUITableLayout2, testUITableLayout3, testUITableLayout4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"FillEmptySpaceRows",
+		"UITableLayout",
+		{ testUITableLayout1, testUITableLayout2, testUITableLayout3, testUITableLayout4 },
+		{ true, true, false, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"MajorAxis",
+		"UITableLayout",
+		{ testUITableLayout1, testUITableLayout2, testUITableLayout3, testUITableLayout4 },
+		{ 1, 1, 1, 0 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"Padding",
+		"UITableLayout",
+		{ testUITableLayout1 },
+		{ UDim2{ {10.42f, 150}, {18.32f, 12} } }
+	));
+	
+	uintptr_t testUIPadding = Roblox::FindFirstChild(starterGui, "UIPadding");
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"PaddingBottom",
+		"UIPadding",
+		{ testUIPadding },
+		{ UDim(8.482f, 18) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"PaddingLeft",
+		"UIPadding",
+		{ testUIPadding },
+		{ UDim(9.482f, 19) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"PaddingRight",
+		"UIPadding",
+		{ testUIPadding },
+		{ UDim(10.482f, 20) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"PaddingTop",
+		"UIPadding",
+		{ testUIPadding },
+		{ UDim(11.482f, 21) }
+	));
+	
+	uintptr_t testUIScale = Roblox::FindFirstChild(starterGui, "UIScale");
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Scale",
+		"UIScale",
+		{ testUIScale },
+		{ 7.73f }
+	));
+	
+	uintptr_t testUIShadow1 = Roblox::FindFirstChild(starterGui, "UIShadow");
+	uintptr_t testUIShadow2 = Roblox::FindFirstChild(starterGui, "UIShadow2");
+	uintptr_t testUIShadow3 = Roblox::FindFirstChild(starterGui, "UIShadow3");
+	uintptr_t testUIShadow4 = Roblox::FindFirstChild(starterGui, "UIShadow4");
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"BlurRadius",
+		"UIShadow",
+		{ testUIShadow1 },
+		{ UDim(36.457f, 30) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"Color",
+		"UIShadow",
+		{ testUIShadow1 },
+		{ Color3(64, 111, 19) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"UIShadow",
+		{ testUIShadow1, testUIShadow2, testUIShadow3, testUIShadow4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Inset",
+		"UIShadow",
+		{ testUIShadow1, testUIShadow2, testUIShadow3, testUIShadow4 },
+		{ true, true, false, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"Mode",
+		"UIShadow",
+		{ testUIShadow1, testUIShadow2, testUIShadow3, testUIShadow4 },
+		{ 1, 0, 0, 1 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"Offset",
+		"UIShadow",
+		{ testUIShadow1 },
+		{ UDim2{ {3.37f, 4}, {9.54f, 15} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"ShowBehindParent",
+		"UIShadow",
+		{ testUIShadow1, testUIShadow2, testUIShadow3, testUIShadow4 },
+		{ true, true, true, false }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim2>(
+		"Spread",
+		"UIShadow",
+		{ testUIShadow1 },
+		{ UDim2{ {0.562f, 7}, {4.567f, 2} } }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Transparency",
+		"UIShadow",
+		{ testUIShadow1 },
+		{ 0.147f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"ZIndex",
+		"UIShadow",
+		{ testUIShadow1, testUIShadow2 },
+		{ 438, -1 }
+	));
+	
+	uintptr_t testUIStroke1 = Roblox::FindFirstChild(starterGui, "UIStroke");
+	uintptr_t testUIStroke2 = Roblox::FindFirstChild(starterGui, "UIStroke2");
+	uintptr_t testUIStroke3 = Roblox::FindFirstChild(starterGui, "UIStroke3");
+	uintptr_t testUIStroke4 = Roblox::FindFirstChild(starterGui, "UIStroke4");
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"ApplyStrokeMode",
+		"UIStroke",
+		{ testUIStroke1, testUIStroke2, testUIStroke3, testUIStroke4 },
+		{ 1, 1, 1, 0 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<UDim>(
+		"BorderOffset",
+		"UIStroke",
+		{ testUIStroke1 },
+		{ UDim(0.781f, 11) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"BorderStrokePosition",
+		"UIStroke",
+		{ testUIStroke1, testUIStroke2, testUIStroke3, testUIStroke4 },
+		{ 2, 2, 1, 0 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"Color",
+		"UIStroke",
+		{ testUIStroke1 },
+		{ Color3(51, 175, 200) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"UIStroke",
+		{ testUIStroke1, testUIStroke2, testUIStroke3, testUIStroke4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"LineJoinMode",
+		"UIStroke",
+		{ testUIStroke1, testUIStroke2, testUIStroke3, testUIStroke4 },
+		{ 0, 1, 2, 2 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"StrokeSizingMode",
+		"UIStroke",
+		{ testUIStroke1, testUIStroke2, testUIStroke3, testUIStroke4 },
+		{ 0, 1, 1, 0 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Thickness",
+		"UIStroke",
+		{ testUIStroke1 },
+		{ 12.82f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Transparency",
+		"UIStroke",
+		{ testUIStroke1 },
+		{ 0.544f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"ZIndex",
+		"UIStroke",
+		{ testUIStroke1, testUIStroke2 },
+		{ 282, 7 }
+	));
+	
 	uintptr_t replicatedStorage = Roblox::FindFirstChild(Globals::dataModel, "ReplicatedStorage");
 	uintptr_t message = Roblox::FindFirstChild(replicatedStorage, "Message");
 	
@@ -1921,24 +2684,5 @@ void Dump::UI() {
 		"Message",
 		{ message },
 		{ "MessageText" }
-	));
-	
-	uintptr_t workspace = Roblox::FindFirstChild(Globals::dataModel, "Workspace");
-	uintptr_t decal = Roblox::FindFirstChild(workspace, "Decal");
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"Decal_Texture",
-		"Textures",
-		{ decal },
-		{ "rbxassetid://73879578225090" }
-	));
-
-	uintptr_t texture = Roblox::FindFirstChild(workspace, "Texture");
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"Texture_Texture",
-		"Textures",
-		{ texture },
-		{ "rbxassetid://73879578225090" }
 	));
 }

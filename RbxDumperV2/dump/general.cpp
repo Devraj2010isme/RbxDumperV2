@@ -205,6 +205,34 @@ foundname:
     if (!found) {
         Logger::Log(Logger::Level::Warning, "Failed to find attribute offsets!");
     }
+	
+	uintptr_t folder = Roblox::FindFirstChild(workspace, "GameTime");
+	uintptr_t capabilitiesOffset = 0x0;
+	
+	for (int i = 0; i < 0x100; i++) {
+        uintptr_t Pointer1 = Mem::Read<uintptr_t>(folder + i);
+        if (!Mem::IsValid(Pointer1)) continue;
+        uintptr_t Pointer2 = Mem::Read<uintptr_t>(Pointer1 + 8);
+		if (!Mem::IsValid(Pointer2)) continue;
+		if (Mem::Read<uintptr_t>(Pointer2 - 16) == 571746047557632)
+		{
+			capabilitiesOffset = i;
+			break;
+		}
+    }
+	
+	Globals::offsets.add("Capabilities", "Instance", capabilitiesOffset, "unsigned __int64");
+	
+	uintptr_t folder2 = Roblox::FindFirstChild(workspace, "GetAJob");
+	uintptr_t folder3 = Roblox::FindFirstChild(workspace, "MouseHit");
+	uintptr_t folder4 = Roblox::FindFirstChild(workspace, "MousePosition");
+
+	Helper::DoBasicScan(BasicScanConfig<uint8_t>(
+        "Sandboxed",
+        "Instance",
+        { folder, folder2, folder3, folder4 },
+        { 24, 8, 24, 8 }
+    ));
 
     uintptr_t boxHandleAdornment = Roblox::FindFirstChild(workspace, "BoxHandleAdornment");
     uintptr_t posPart = Roblox::FindFirstChild(workspace, "Position");
@@ -223,8 +251,6 @@ foundname:
         { lineHandleAdornment },
         { CFrame(0.987480283f, -0.0185016468f, 0.156653807f, 0.0284607131f, 0.997696877f, -0.061571151f, -0.155153841f, 0.0652587786f, 0.985732555f, 2.42000008f, 8.92000008f, 0.523000002f) }
     ));
-	
-	uintptr_t folder = Roblox::FindFirstChild(workspace, "GameTime");
 	
     Helper::DoBasicScan(BasicScanConfig<uint16_t>(
         "IconTint",

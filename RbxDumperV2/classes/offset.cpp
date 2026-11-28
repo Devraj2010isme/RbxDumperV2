@@ -9,6 +9,7 @@ unordered_map<string, pair<size_t, string>> typeMap = {
 	{"float", {sizeof(float), "float"}},
 	{"double", {sizeof(double), "double"}},
     {"int", {sizeof(int), "int"}},
+	{"UDim", {sizeof(UDim), "UDim"}},
 	{"UDim2", {sizeof(UDim2), "UDim2"}},
 	{"Matrix3x3", {sizeof(Matrix3x3), "Matrix3x3"}},
 	{"ViewMatrix_t", {sizeof(ViewMatrix_t), "ViewMatrix_t"}},

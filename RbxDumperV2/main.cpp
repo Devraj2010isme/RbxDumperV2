@@ -93,6 +93,7 @@ static void dumpAllOffsets() {
     Dump::UI();
     Dump::Lighting();
     Dump::Interactables();
+	Dump::Texture();
 	Dump::Animation();
     Dump::Scripts();
     Dump::MeshContentProvider();

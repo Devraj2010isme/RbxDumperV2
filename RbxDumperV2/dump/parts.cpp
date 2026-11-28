@@ -623,12 +623,22 @@ void Dump::Parts() {
     ));
 	
     uintptr_t attachment = Roblox::FindFirstChild(workspace, "Attachment");
-
+    uintptr_t attachment2 = Roblox::FindFirstChild(workspace, "Attachment2");
+	uintptr_t attachment3 = Roblox::FindFirstChild(workspace, "BeamAttach1");
+	uintptr_t attachment4 = Roblox::FindFirstChild(workspace, "BeamAttach2");
+	
     Helper::DoBasicScan(BasicScanConfig<Vector3>(
         "Position",
         "Attachment",
         { attachment },
         { Vector3(12.23f, 24.23f, 1.23f) }
+    ));
+
+    Helper::DoBasicScan(BasicScanConfig<bool>(
+        "Visible",
+        "Attachment",
+        { attachment, attachment2, attachment3, attachment4 },
+        { true, false, true, true }
     ));
 
     uintptr_t weldFolder = Roblox::FindFirstChild(workspace, "Welds");

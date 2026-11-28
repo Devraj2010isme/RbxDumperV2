@@ -670,6 +670,7 @@ void Dump::Players() {
 	uintptr_t shirtGraphic = Roblox::FindFirstChild(workspace, "ShirtGraphic");
 	uintptr_t pants = Roblox::FindFirstChild(workspace, "Pants");
 	uintptr_t skin = Roblox::FindFirstChild(workspace, "Skin");
+	uintptr_t bodyColors = Roblox::FindFirstChild(workspace, "BodyColors");
 
 	Helper::DoBasicScan(BasicScanConfig<string>(
 		"ShirtTemplate",
@@ -711,6 +712,66 @@ void Dump::Players() {
 		"Skin",
 		{ skin },
 		{ 309 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"HeadColor3",
+		"BodyColors",
+		{ bodyColors },
+		{ Color3(231, 253, 132) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"LeftArmColor3",
+		"BodyColors",
+		{ bodyColors },
+		{ Color3(24, 253, 89) }
+	));
+
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"LeftLegColor3",
+		"BodyColors",
+		{ bodyColors },
+		{ Color3(11, 172, 159) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"RightArmColor3",
+		"BodyColors",
+		{ bodyColors },
+		{ Color3(203, 253, 23) }
+	));
+
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"RightLegColor3",
+		"BodyColors",
+		{ bodyColors },
+		{ Color3(20, 106, 172) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"TorsoColor3",
+		"BodyColors",
+		{ bodyColors },
+		{ Color3(30, 17, 127) }
+	));
+	
+	uintptr_t accessory1 = Roblox::FindFirstChild(workspace, "Accessory");
+	uintptr_t accessory2 = Roblox::FindFirstChild(workspace, "Accessory2");
+	uintptr_t accessory3 = Roblox::FindFirstChild(workspace, "Accessory3");
+	
+	Helper::DoBasicScan(BasicScanConfig<CFrame>(
+		"AttachmentPoint",
+		"Accoutrement",
+		{ accessory1 },
+		{ CFrame(0.997579455f, -0.0078237066f, 0.0690944418f, 0.0172867738f, 0.990358591f, -0.137444541f, -0.0673529506f, 0.13830629f, 0.988096654f, 24.f, 2.29999995f, 8.f) }
+	));
+
+	Helper::DoBasicScan(BasicScanConfig<int>(
+		"AccessoryType",
+		"Accessory",
+		{ accessory1, accessory2, accessory3 },
+		{ 13, 4, 18 }
 	));
 
 	uintptr_t characterMesh = Roblox::FindFirstChild(workspace, "CharacterMesh");

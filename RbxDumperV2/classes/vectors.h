@@ -268,9 +268,18 @@ struct ViewMatrix_t
 struct UDim {
     float scale;
     int offset;
-
+	
     UDim(float inScale = 0.0f, int inOffset = 0)
         : scale(inScale), offset(inOffset) {
+    }
+	
+	bool operator==(const UDim& other) const {
+        return FloatEqual(scale, other.scale) &&
+               offset == other.offset;
+    }
+	
+	bool operator!=(const UDim& other) const {
+        return !(*this == other);
     }
 };
 

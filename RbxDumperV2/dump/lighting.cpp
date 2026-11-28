@@ -153,12 +153,7 @@ void Dump::Lighting() {
 		"GeographicLatitude",
 		"Lighting",
 		{ lighting },
-		{ 115.231f },
-		0x0,
-		0x1000,
-		0x1,
-		false,
-		1.f
+		{ 115.231f }
 	));
 
 	for (int i = 0; i < 0x1000; i++) {
@@ -532,4 +527,87 @@ void Dump::Lighting() {
 	));
 
 	Globals::offsets.add("Enabled", "BlurEffect", enabledOffset, "bool");
+	
+	uintptr_t pointLight = Roblox::FindFirstChild(workspace, "PointLight");
+	uintptr_t spotLight = Roblox::FindFirstChild(workspace, "SpotLight");
+	uintptr_t spotLight2 = Roblox::FindFirstChild(workspace, "SpotLight2");
+	uintptr_t surfaceLight = Roblox::FindFirstChild(workspace, "SurfaceLight");
+	uintptr_t surfaceLight2 = Roblox::FindFirstChild(workspace, "SurfaceLight2");
+
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Brightness",
+		"Light",
+		{ pointLight },
+		{ 8.98f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"Color",
+		"Light",
+		{ pointLight },
+		{ Color3(0.247059f, 0.509804f, 0.905882f) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"Light",
+		{ pointLight, spotLight, spotLight2, surfaceLight, surfaceLight2},
+		{ true, true, false, true, false }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Shadows",
+		"Light",
+		{ pointLight, spotLight, spotLight2, surfaceLight, surfaceLight2},
+		{ true, false, true, false, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Range",
+		"PointLight",
+		{ pointLight },
+		{ 3.492f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Angle",
+		"SpotLight",
+		{ spotLight },
+		{ 144.28f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"Face",
+		"SpotLight",
+		{ spotLight, spotLight2 },
+		{ 5, 3 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Range",
+		"SpotLight",
+		{ spotLight },
+		{ 23.87f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Angle",
+		"SurfaceLight",
+		{ surfaceLight },
+		{ 74.79f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"Face",
+		"SurfaceLight",
+		{ surfaceLight, surfaceLight2 },
+		{ 4, 5 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Range",
+		"SurfaceLight",
+		{ surfaceLight },
+		{ 11.02f }
+	));
 }

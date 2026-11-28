@@ -11,6 +11,7 @@ namespace Dump {
 	void UI();
 	void Lighting();
 	void Interactables();
+	void Texture();
 	void Animation();
 	void Scripts();
 	void MeshContentProvider();

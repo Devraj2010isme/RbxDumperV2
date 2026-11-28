@@ -251,6 +251,39 @@ void Dump::Workspace() {
 			{ materialColor }
 		));
 	}
+	
+	uintptr_t clouds1 = Roblox::FindFirstChild(workspace, "Clouds");
+	uintptr_t clouds2 = Roblox::FindFirstChild(workspace, "Clouds2");
+	uintptr_t clouds3 = Roblox::FindFirstChild(workspace, "Clouds3");
+	uintptr_t clouds4 = Roblox::FindFirstChild(workspace, "Clouds4");
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"Color",
+		"Clouds",
+		{ clouds1 },
+		{ Color3(177, 181, 168) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Cover",
+		"Clouds",
+		{ clouds1 },
+		{ 0.082f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Density",
+		"Clouds",
+		{ clouds1 },
+		{ 0.731f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"Clouds",
+		{ clouds1, clouds2, clouds3, clouds4 },
+		{ true, false, true, true }
+	));
 
 	uintptr_t sound = Roblox::FindFirstChild(workspace, "Sound");
 
@@ -356,74 +389,7 @@ void Dump::Workspace() {
 		{ spawnLocation, spawnLocation2 },
 		{ 307, 315 }
 	));
-
-	uintptr_t surfaceAppearance = Roblox::FindFirstChild(workspace, "SurfaceAppearance");
-	uintptr_t surfaceAppearance2 = Roblox::FindFirstChild(workspace, "SurfaceAppearance2");
-	uintptr_t surfaceAppearance3 = Roblox::FindFirstChild(workspace, "SurfaceAppearance3");
-
-	Helper::DoBasicScan(BasicScanConfig<int>(
-		"AlphaMode",
-		"SurfaceAppearance",
-		{ surfaceAppearance, surfaceAppearance2, surfaceAppearance3 },
-		{ 0, 2, 1 }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<Color3>(
-		"Color",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ Color3(45, 172, 102) }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"ColorMap",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ "rbxassetid://73879578225090" }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"EmissiveMaskContent",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ "rbxassetid://73879578225091" }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<float>(
-		"EmissiveStrength",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ 3.532f }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<Color3>(
-		"EmissiveTint",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ Color3(18, 100, 231) }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"MetalnessMap",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ "rbxassetid://73879578225092" }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"NormalMap",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ "rbxassetid://73879578225093" }
-	));
-
-	Helper::DoBasicScan(BasicScanConfig<string>(
-		"RoughnessMap",
-		"SurfaceAppearance",
-		{ surfaceAppearance },
-		{ "rbxassetid://73879578225094" }
-	));
-
+	
 	uintptr_t particleEmitter = Roblox::FindFirstChild(workspace, "ParticleEmitter");
 
 	Helper::DoBasicScan(BasicScanConfig<float>(
@@ -532,6 +498,10 @@ void Dump::Workspace() {
 	));
 
 	uintptr_t beam = Roblox::FindFirstChild(workspace, "Beam");
+	uintptr_t beam2 = Roblox::FindFirstChild(workspace, "Beam2");
+	uintptr_t beam3 = Roblox::FindFirstChild(workspace, "Beam3");
+	uintptr_t beam4 = Roblox::FindFirstChild(workspace, "Beam4");
+	
 	uintptr_t beamAttach1 = Roblox::FindFirstChild(workspace, "BeamAttach1");
 	uintptr_t beamAttach2 = Roblox::FindFirstChild(workspace, "BeamAttach2");
 
@@ -624,5 +594,106 @@ void Dump::Workspace() {
 		"Beam",
 		{ beam },
 		{ 5.775f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"Beam",
+		{ beam, beam2, beam3, beam4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"FaceCamera",
+		"Beam",
+		{ beam, beam2, beam3, beam4 },
+		{ true, true, false, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"Segments",
+		"Beam",
+		{ beam, beam2 },
+		{ 328, 10 }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<int32_t>(
+		"TextureMode",
+		"Beam",
+		{ beam, beam2, beam3, beam4 },
+		{ 0, 2, 2, 1 }
+	));
+	
+	uintptr_t transparencyKeypointsCountOffset = Helper::DoBasicScan(BasicScanConfig<uint32_t>(
+		"Transparency",
+		"Beam",
+		{ beam, beam2, beam3, beam4 },
+		{ 9, 3, 5, 2 }
+	)).value;
+	
+	Globals::offsets.add("Transparency", "Beam", transparencyKeypointsCountOffset - 8, "unsigned __int64");
+	
+	uintptr_t colorKeypointsCountOffset = Helper::DoBasicScan(BasicScanConfig<uint32_t>(
+		"Color",
+		"Beam",
+		{ beam, beam2, beam3, beam4 },
+		{ 7, 3, 4, 2}
+	)).value;
+	
+	Globals::offsets.add("Color", "Beam", colorKeypointsCountOffset - 8, "unsigned __int64");
+	
+	uintptr_t position = Roblox::FindFirstChild(workspace, "Position");
+	uintptr_t fire1 = Roblox::FindFirstChild(position, "Fire");
+	uintptr_t fire2 = Roblox::FindFirstChild(position, "Fire2");
+	uintptr_t fire3 = Roblox::FindFirstChild(position, "Fire3");
+	uintptr_t fire4 = Roblox::FindFirstChild(position, "Fire4");
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"Color",
+		"Fire",
+		{ fire1 },
+		{ Color3(236, 157, 104) }
+	));
+
+	Helper::DoBasicScan(BasicScanConfig<bool>(
+		"Enabled",
+		"Fire",
+		{ fire1, fire2, fire3, fire4 },
+		{ true, false, true, true }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Heat",
+		"Fire",
+		{ fire1 },
+		{ -4.92f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"LocalTransparencyModifier",
+		"Fire",
+		{ fire1 },
+		{ 0.792f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"Size",
+		"Fire",
+		{ fire1 },
+		{ 2.76f }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<Color3>(
+		"SecondaryColor",
+		"Fire",
+		{ fire1 },
+		{ Color3(173, 98, 69) }
+	));
+	
+	Helper::DoBasicScan(BasicScanConfig<float>(
+		"TimeScale",
+		"Fire",
+		{ fire1 },
+		{ 0.127f }
 	));
 }
